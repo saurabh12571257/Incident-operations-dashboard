@@ -1,0 +1,68 @@
+{
+  "signals": [
+    {
+      "componentId": "PRIMARY_DB_CLUSTER",
+      "componentType": "RDBMS",
+      "summary": "Database write latency crossed 3.2s",
+      "source": "prometheus-alertmanager",
+      "observedAt": "2026-04-30T10:10:00Z",
+      "payload": {
+        "service": "orders",
+        "errorRate": 0.72,
+        "latencyMs": 3200,
+        "region": "us-east-1"
+      },
+      "labels": {
+        "environment": "production",
+        "cluster": "primary"
+      }
+    },
+    {
+      "componentId": "PRIMARY_DB_CLUSTER",
+      "componentType": "RDBMS",
+      "summary": "Replica failover aborted due to connection storm",
+      "source": "prometheus-alertmanager",
+      "observedAt": "2026-04-30T10:10:04Z",
+      "payload": {
+        "service": "orders",
+        "connections": 984,
+        "region": "us-east-1"
+      },
+      "labels": {
+        "environment": "production",
+        "cluster": "primary"
+      }
+    },
+    {
+      "componentId": "MCP_RUNTIME_02",
+      "componentType": "MCP_HOST",
+      "summary": "MCP host started timing out on tool execution",
+      "source": "gateway-runtime",
+      "observedAt": "2026-04-30T10:10:09Z",
+      "payload": {
+        "route": "/tools/run",
+        "timeoutMs": 15000,
+        "requestRate": 420
+      },
+      "labels": {
+        "environment": "production",
+        "zone": "ap-south-1a"
+      }
+    },
+    {
+      "componentId": "CACHE_CLUSTER_01",
+      "componentType": "CACHE",
+      "summary": "Redis cache miss ratio spiked after eviction storm",
+      "source": "cache-monitor",
+      "observedAt": "2026-04-30T10:10:12Z",
+      "payload": {
+        "missRatio": 0.41,
+        "evictions": 18432
+      },
+      "labels": {
+        "environment": "production",
+        "tier": "hot-path"
+      }
+    }
+  ]
+}
